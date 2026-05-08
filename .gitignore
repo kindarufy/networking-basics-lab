@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+*_lock
+*_rom
+*_rommon_vars
+*_slot*
+*_ssa
+*.ghost
+ilt_*
+project-files/dynamips/
