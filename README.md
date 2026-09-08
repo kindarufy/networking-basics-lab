@@ -48,13 +48,19 @@ networking-basics-lab/
 
 В `docs/arp-and-broadcast.md` зафиксирован результат анализа ARP-кадра: широковещательный MAC-адрес `ff:ff:ff:ff:ff:ff` используется для доставки запроса всем узлам локального сегмента.
 
+![Networking Basics Lab — ARP broadcast в Wireshark](docs/assets/networking-arp-broadcast.png)
+
 ### Multicast
 
 В `docs/multicast.md` описан пример multicast MAC-адреса `01:00:5e:01:01:01` и его отличие от unicast/broadcast-передачи.
 
+![Networking Basics Lab — multicast-трафик в Wireshark](docs/assets/networking-multicast-frame.png)
+
 ### GNS3
 
 В проект добавлены GNS3-топологии и конфигурации маршрутизаторов. Из репозитория сознательно исключены runtime-файлы эмулятора, логи, lock-файлы, ROM/IOS-образы и сгенерированные `.ghost`-артефакты.
+
+![Networking Basics Lab — топология из двух маршрутизаторов в GNS3](docs/assets/networking-gns3-two-router-topology.png)
 
 ## Как открыть сетевые артефакты
 
