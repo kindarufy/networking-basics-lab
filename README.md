@@ -1,20 +1,22 @@
+**English** | [Русский](README.ru.md)
+
 # Networking Basics Lab
 
-Учебный лабораторный проект по основам компьютерных сетей, выполненный в рамках обучения в **School 21** на направлении кибербезопасности.
+An educational computer networking lab completed as part of the cybersecurity track at **School 21**.
 
-В репозитории оставлены результаты работы, сетевые артефакты и краткие пояснения. Официальные тексты заданий, внутренние материалы школы и инструкции для проверки не публикуются.
+The repository contains the results, network artifacts, and brief explanations. Official assignments, internal school materials, and assessment instructions are not published.
 
-## Что демонстрирует проект
+## Skills demonstrated
 
-- перевод IPv4-адресов между десятичной и двоичной формой;
-- базовое VLSM-планирование подсетей под разные сегменты сети;
-- понимание broadcast- и multicast-адресации на канальном уровне;
-- анализ ARP-трафика и широковещательных Ethernet-кадров;
-- работа с `.pcap`-дампами;
-- базовая настройка маршрутизаторов в GNS3;
-- сохранение и анализ startup-config сетевого оборудования.
+- converting IPv4 addresses between decimal and binary;
+- basic VLSM subnet planning for different network segments;
+- understanding broadcast and multicast addressing at the data link layer;
+- analyzing ARP traffic and broadcast Ethernet frames;
+- working with `.pcap` captures;
+- basic router configuration in GNS3;
+- saving and analyzing network device startup-config files.
 
-## Структура проекта
+## Project structure
 
 ```text
 networking-basics-lab/
@@ -38,35 +40,35 @@ networking-basics-lab/
         └── two-router-link.gns3
 ```
 
-## Ключевые результаты
+## Key results
 
-### IP-адресация
+### IP addressing
 
-В документе `docs/ip-addressing.md` описан пример расчёта подсетей внутри диапазона `/22`: подобраны маски для пользовательского, серверного и технологического сегментов. Для каждого сегмента учитываются служебные адреса сети и broadcast.
+`docs/ip-addressing.md` describes a subnet calculation example within a `/22` range, selecting masks for user, server, and infrastructure segments. Network and broadcast addresses are accounted for in each segment.
 
-### ARP и broadcast
+### ARP and broadcast
 
-В `docs/arp-and-broadcast.md` зафиксирован результат анализа ARP-кадра: широковещательный MAC-адрес `ff:ff:ff:ff:ff:ff` используется для доставки запроса всем узлам локального сегмента.
+`docs/arp-and-broadcast.md` records the ARP frame analysis: the broadcast MAC address `ff:ff:ff:ff:ff:ff` delivers a request to all hosts on the local segment.
 
-![Networking Basics Lab — ARP broadcast в Wireshark](docs/assets/networking-arp-broadcast.png)
+![Networking Basics Lab — ARP broadcast in Wireshark](docs/assets/networking-arp-broadcast.png)
 
 ### Multicast
 
-В `docs/multicast.md` описан пример multicast MAC-адреса `01:00:5e:01:01:01` и его отличие от unicast/broadcast-передачи.
+`docs/multicast.md` explains the example multicast MAC address `01:00:5e:01:01:01` and how it differs from unicast and broadcast transmission.
 
-![Networking Basics Lab — multicast-трафик в Wireshark](docs/assets/networking-multicast-frame.png)
+![Networking Basics Lab — multicast traffic in Wireshark](docs/assets/networking-multicast-frame.png)
 
 ### GNS3
 
-В проект добавлены GNS3-топологии и конфигурации маршрутизаторов. Из репозитория сознательно исключены runtime-файлы эмулятора, логи, lock-файлы, ROM/IOS-образы и сгенерированные `.ghost`-артефакты.
+The project includes GNS3 topologies and router configurations. Emulator runtime files, logs, lock files, ROM/IOS images, and generated `.ghost` artifacts are deliberately excluded.
 
-![Networking Basics Lab — топология из двух маршрутизаторов в GNS3](docs/assets/networking-gns3-two-router-topology.png)
+![Networking Basics Lab — two-router topology in GNS3](docs/assets/networking-gns3-two-router-topology.png)
 
-## Как открыть сетевые артефакты
+## Opening the network artifacts
 
-### PCAP-файлы
+### PCAP files
 
-Открыть дампы можно в Wireshark:
+Open the captures in Wireshark:
 
 ```bash
 wireshark pcaps/arp.pcap
@@ -74,23 +76,23 @@ wireshark pcaps/multicast.pcap
 wireshark captures/router-link.pcap
 ```
 
-### Конфигурации маршрутизаторов
+### Router configurations
 
-Файлы в `configs/` можно читать как обычный текст:
+Files in `configs/` can be read as plain text:
 
 ```bash
 cat configs/R1-startup-config.cfg
 cat configs/R2-startup-config.cfg
 ```
 
-### GNS3-топологии
+### GNS3 topologies
 
-Файлы в `topology/gns3/` можно импортировать в GNS3. Образы сетевого оборудования в репозиторий не добавлены: для запуска топологии потребуется локально настроенный совместимый шаблон устройства.
+Files in `topology/gns3/` can be imported into GNS3. Network device images are not included; running a topology requires a compatible device template configured locally.
 
-## Почему это важно для кибербезопасности
+## Relevance to cybersecurity
 
-Базовое понимание сетей необходимо для анализа трафика, расследования инцидентов, работы с сетевыми уязвимостями, сегментацией инфраструктуры и настройкой защищённых сервисов. Этот проект показывает практическую базу: IP-адресация, ARP, broadcast/multicast, packet capture и конфигурации сетевых устройств.
+Networking fundamentals are essential for traffic analysis, incident investigation, network vulnerability analysis, infrastructure segmentation, and secure service configuration. This project demonstrates a practical foundation in IP addressing, ARP, broadcast/multicast, packet capture, and network device configuration.
 
-## Статус проекта
+## Project status
 
-Проект завершён. Официальные задания School 21 и внутренние учебные материалы в репозитории не публикуются.
+The project is complete. Official School 21 assignments and internal educational materials are not published in this repository.
